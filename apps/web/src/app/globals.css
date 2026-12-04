@@ -299,6 +299,10 @@
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Reserve the classic (desktop) scrollbar's width on every page, so centred headers and cards
+       stay put between short and long pages (e.g. /signup vs /signup/agency). No effect with
+       overlay scrollbars (mobile, macOS default). */
+    scrollbar-gutter: stable;
   }
 
   body {

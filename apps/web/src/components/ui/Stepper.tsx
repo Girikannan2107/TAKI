@@ -52,7 +52,8 @@ export function Stepper({ steps, current, label = "Progress", className }: Stepp
               >
                 {done ? <Check strokeWidth={3} className="size-3.5" /> : i + 1}
               </span>
-              <span className={cn("max-w-full truncate px-1 text-caption", active ? "font-semibold text-ink" : "text-ink-muted")}>
+              {/* Wraps (never truncates): the bold current label in a 4–5 step row needs more than 1/n of the card. */}
+              <span className={cn("max-w-full break-words px-1 text-caption leading-tight text-balance", active ? "font-semibold text-ink" : "text-ink-muted")}>
                 <span className="sr-only">{done ? "Completed: " : active ? "Current: " : "Upcoming: "}</span>
                 {step}
               </span>

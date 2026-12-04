@@ -112,9 +112,9 @@ function pipeLines(stream, tag) {
 
 function start(tag, command, argv, options) {
   log("dev", `starting ${tag}: ${path.basename(command)} ${argv.join(" ")}`);
-  // .cmd shims need a shell on Windows; arguments here are fixed strings (no user input).
+  // On Windows, running with shell: true doesn't need outer quotes around command name
   const useShell = IS_WIN && /\.(cmd|bat)$/i.test(command);
-  const child = spawn(useShell ? `"${command}"` : command, argv, {
+  const child = spawn(command, argv, {
     ...options,
     shell: useShell,
     stdio: ["ignore", "pipe", "pipe"],
@@ -227,8 +227,8 @@ async function main() {
 
   if (want.web) {
     const npm = IS_WIN ? "npm.cmd" : "npm";
-    start("web", npm, ["--prefix", "apps/web", "run", "dev"], {
-      cwd: ROOT,
+    start("web", npm, ["run", "dev"], {
+      cwd: path.join(ROOT, "apps", "web"),
       env: { ...process.env, NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST: `127.0.0.1:${PORTS.auth}` },
       detached: !IS_WIN,
     });

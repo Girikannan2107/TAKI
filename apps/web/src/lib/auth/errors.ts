@@ -16,6 +16,8 @@ const MESSAGES: Record<string, string> = {
   "auth/user-disabled": "This account has been disabled. Contact TAKI support.",
   "auth/invalid-custom-token": "Your sign-in link expired. Please log in again.",
   "auth/operation-not-allowed": "Phone sign-in is not enabled for this project.",
+  // FirebaseNotConfiguredError (lib/firebase/client.ts): the build has no Firebase web config.
+  "auth/not-configured": "Sign-in isn't set up on this website yet. Please try again later.",
   "auth/web-storage-unsupported": "Your browser blocks storage that sign-in needs. Allow site data and try again.",
 };
 

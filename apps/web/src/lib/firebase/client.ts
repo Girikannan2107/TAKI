@@ -41,6 +41,19 @@ export function authEmulatorHost(): string | null {
   return v ? v.replace(/^https?:\/\//, "") : null;
 }
 
+/**
+ * Thrown by sign-in / OTP when the build has no Firebase web config. The message is user-facing (shown by
+ * `errorMessage`); `code` has Firebase's shape so `firebaseErrorMessage` maps it too. The setup hint for
+ * developers goes to the console only.
+ */
+export class FirebaseNotConfiguredError extends Error {
+  readonly code = "auth/not-configured";
+  constructor() {
+    super("Sign-in isn't set up on this website yet. Please try again later.");
+    this.name = "FirebaseNotConfiguredError";
+  }
+}
+
 /** True when the build carries enough Firebase config to sign anyone in. */
 export function firebaseConfigured(): boolean {
   const o = firebaseOptions();
@@ -60,7 +73,8 @@ function authFor(name: string | undefined, persistence: Persistence): Auth {
   const cached = auths.get(key);
   if (cached) return cached;
   if (!firebaseConfigured()) {
-    throw new Error("Firebase is not configured: set NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID.");
+    console.error("Firebase is not configured: set NEXT_PUBLIC_FIREBASE_API_KEY and NEXT_PUBLIC_FIREBASE_PROJECT_ID.");
+    throw new FirebaseNotConfiguredError();
   }
   const app = appNamed(name);
   // initializeAuth (not getAuth) so persistence is fixed before any state is read; no popup/redirect resolver

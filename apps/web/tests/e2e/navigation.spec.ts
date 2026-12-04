@@ -194,6 +194,42 @@ test.describe("navigation", () => {
     }
   });
 
+  test("signed-out: List a Route → role selection → agency form → back arrows; Ship Goods and Login", async ({ page }) => {
+    const hero = page.locator("#hero-title").locator("xpath=ancestor::section[1]");
+    const back = (name: string) => page.getByRole("link", { name, exact: true });
+
+    await page.goto("/");
+    await hero.getByRole("link", { name: "List a Route" }).click();
+    await expect(page).toHaveURL(/\/signup$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Join TAKI Travel" })).toBeVisible();
+
+    await page.getByRole("link", { name: /I'm a Travel Agency/ }).click();
+    await expect(page).toHaveURL(/\/signup\/agency$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Register your agency" })).toBeVisible();
+    // Back arrows are plain links (no router.back): agency form → /signup → landing, no history loop.
+    await back("Back to account type").click();
+    await expect(page).toHaveURL(/\/signup$/);
+    await back("Back to home").click();
+    await expect(page).toHaveURL(/\/$/);
+
+    for (const [role, title] of [
+      ["Customer", "Create your account"],
+      ["Driver", "Sign up as a driver"],
+    ] as const) {
+      await page.goto("/signup");
+      await page.getByRole("link", { name: new RegExp(`I'm a ${role}`) }).click();
+      await expect(page).toHaveURL(new RegExp(`/signup/${role.toLowerCase()}$`));
+      await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    }
+
+    await page.goto("/");
+    await hero.getByRole("link", { name: /Ship Goods/ }).click();
+    await expect(page).toHaveURL(/\/customer\/dashboard$/);
+    await page.goto("/");
+    await page.getByRole("banner").getByRole("link", { name: "Login", exact: true }).click();
+    await expect(page).toHaveURL(/\/auth\/login/);
+  });
+
   test("unknown route shows the branded not-found page", async ({ page, watch }) => {
     watch.allow(/404 GET .*\/no-such-page/, /status of 404/);
     const res = await page.goto("/no-such-page");
