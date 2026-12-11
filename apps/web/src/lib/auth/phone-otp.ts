@@ -33,10 +33,16 @@ export function maskIndianMobile(mobile: string): string {
 /**
  * Sends the SMS. `anchor` is an empty element that hosts the invisible reCAPTCHA; a fresh verifier is
  * created per attempt and always cleared afterwards (resend = call this again).
+ *
+ * The anchor's content is cleared before each verifier is created so retries start from a clean
+ * DOM — a previous `verifier.clear()` can leave residual reCAPTCHA iframe elements that confuse
+ * a newly constructed verifier on the same element.
  */
 export async function sendPhoneOtp(mobile: string, anchor: HTMLElement): Promise<{ verificationId: string; phoneE164: string }> {
   const auth = phoneProofAuth();
   const phoneE164 = toE164India(mobile);
+  // Clear any stale reCAPTCHA widget from a previous attempt so retries work reliably.
+  anchor.innerHTML = "";
   const verifier = new RecaptchaVerifier(auth, anchor, { size: "invisible" });
   try {
     const confirmation = await signInWithPhoneNumber(auth, phoneE164, verifier);

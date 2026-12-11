@@ -21,42 +21,42 @@ function AudienceCard({ dark, icon: Icon, eyebrow, title, steps, intent, cta }: 
     <article
       data-surface={dark ? "dark" : undefined}
       className={cn(
-        "flex flex-col rounded-xl p-6 sm:p-8 lg:p-10",
+        "flex flex-col rounded-xl p-7 sm:p-9 lg:p-11",
         dark ? "bg-green-950 bg-grad-sidebar text-white shadow-raised" : "border border-border bg-surface shadow-card",
       )}
     >
       <span
         className={cn(
-          "flex size-14 items-center justify-center rounded-full",
+          "flex size-16 items-center justify-center rounded-full",
           dark ? "bg-white/10 text-lime-300" : "bg-mint-100 text-green-700",
         )}
       >
-        <Icon aria-hidden="true" strokeWidth={1.75} className="size-7" />
+        <Icon aria-hidden="true" strokeWidth={2} className="size-8" />
       </span>
       <p
         className={cn(
-          "mt-6 font-heading text-sm font-semibold uppercase tracking-[0.14em]",
+          "mt-8 font-heading text-base font-semibold uppercase tracking-[0.14em]",
           dark ? "text-lime-300" : "text-green-700",
         )}
       >
         {eyebrow}
       </p>
-      <h3 className={cn("mt-2 font-heading text-[1.375rem] font-bold leading-tight sm:text-2xl", dark ? "text-white" : "text-ink")}>
+      <h3 className={cn("mt-3 font-heading text-[1.6rem] font-bold leading-tight sm:text-[2.25rem]", dark ? "text-white" : "text-ink")}>
         {title}
       </h3>
-      <ol className="mt-6 flex flex-1 flex-col gap-4">
+      <ol className="mt-8 flex flex-1 flex-col gap-6">
         {steps.map((step, i) => (
-          <li key={step} className="flex items-start gap-3">
+          <li key={step} className="flex items-start gap-4">
             <span
               aria-hidden="true"
               className={cn(
-                "flex size-7 shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold tabular-nums",
+                "flex size-8 shrink-0 items-center justify-center rounded-full font-heading text-base font-bold tabular-nums",
                 dark ? "bg-lime-300 text-green-950" : "bg-green-700 text-white",
               )}
             >
               {i + 1}
             </span>
-            <span className={cn("pt-0.5 text-[15px] leading-6", dark ? "text-white/90" : "text-ink-muted")}>{step}</span>
+            <span className={cn("pt-0.5 text-[17px] leading-7", dark ? "text-white/90" : "text-ink-muted")}>{step}</span>
           </li>
         ))}
       </ol>
@@ -64,8 +64,8 @@ function AudienceCard({ dark, icon: Icon, eyebrow, title, steps, intent, cta }: 
         intent={intent}
         variant={dark ? "lime" : "accent"}
         size="lg"
-        trailingIcon={<ArrowRight className="size-5" strokeWidth={2} />}
-        className="mt-8 w-full sm:w-auto sm:self-start"
+        trailingIcon={<ArrowRight className="size-6" strokeWidth={2} />}
+        className="mt-10 w-full sm:w-auto sm:self-start"
       >
         {cta}
       </LandingCta>
@@ -76,7 +76,7 @@ function AudienceCard({ dark, icon: Icon, eyebrow, title, steps, intent, cta }: 
 /** "For customers / For travel agencies" split with session-aware CTAs, plus the driver sign-up link. */
 export function AudienceSplit() {
   return (
-    <section aria-labelledby="audience-title" className="mx-auto w-full max-w-[1264px] px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+    <section aria-labelledby="audience-title" className="w-full px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16">
       <SectionHeading id="audience-title" eyebrow="Get started" title="One marketplace, two ways to use it" />
       <div className="mt-10 grid gap-4 md:grid-cols-2 lg:mt-12 lg:gap-6">
         <AudienceCard

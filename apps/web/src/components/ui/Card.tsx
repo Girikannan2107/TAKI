@@ -12,9 +12,9 @@ export interface CardProps extends ComponentPropsWithRef<"div"> {
 
 const paddings = {
   none: "",
-  sm: "p-4",
-  md: "p-5 lg:p-6",
-  lg: "p-6 lg:p-8",
+  sm: "p-5",
+  md: "p-6 lg:p-7",
+  lg: "p-7 lg:p-9",
 } as const;
 
 const tones = {
@@ -30,7 +30,7 @@ export function Card({ as = "div", padding = "md", tone = "default", interactive
     <Comp
       data-surface={tone === "brand" ? "dark" : undefined}
       className={cn(
-        "relative min-w-0 rounded-lg",
+        "relative min-w-0 rounded-xl",
         tones[tone],
         paddings[padding],
         interactive &&

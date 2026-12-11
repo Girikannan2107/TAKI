@@ -7,8 +7,8 @@ import { SectionHeading } from "./SectionHeading";
 /** Contact: email, service area and the contact form (POST /api/public/contact). */
 export function ContactSection() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto w-full max-w-[1264px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+    <section id="contact" aria-labelledby="contact-title" className="w-full px-4 pb-12 pt-12 sm:px-6 lg:px-8 lg:pb-16 lg:pt-16">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div>
           <SectionHeading id="contact-title" eyebrow="Contact" title="Questions about shipping or listing a route?">
             <p>Tell us what you need to move, or which routes your agency runs. We&apos;d like to hear from you.</p>

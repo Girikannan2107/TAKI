@@ -8,7 +8,7 @@ export function BenefitsSection() {
     <section
       id="benefits"
       aria-labelledby="benefits-title"
-      className="mx-auto w-full max-w-[1264px] px-4 pb-20 pt-20 sm:px-6 lg:px-8 lg:pb-24 lg:pt-28"
+      className="w-full px-4 pb-12 pt-12 sm:px-6 lg:px-8 lg:pb-16 lg:pt-16"
     >
       <SectionHeading id="benefits-title" eyebrow="Benefits" title="Why TAKI">
         <p>
@@ -17,18 +17,18 @@ export function BenefitsSection() {
         </p>
       </SectionHeading>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+      <ul className="mt-12 grid gap-6 sm:gap-8 md:mt-14 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-8">
         {BENEFITS.map(({ icon: Icon, title, text, audience }) => (
-          <Card as="li" key={title} padding="lg" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-3">
-              <span className="flex size-12 items-center justify-center rounded-full bg-mint-100 text-green-700">
-                <Icon aria-hidden="true" strokeWidth={1.75} className="size-6" />
+          <Card as="li" key={title} padding="lg" className="flex flex-col gap-6">
+            <div className="flex items-center justify-between gap-4">
+              <span className="flex size-14 items-center justify-center rounded-full bg-mint-100 text-green-700">
+                <Icon aria-hidden="true" strokeWidth={2} className="size-7" />
               </span>
-              <span className="rounded-full bg-green-50 px-3 py-1 text-caption font-medium text-green-800">{audience}</span>
+              <span className="rounded-full bg-green-50 px-4 py-1.5 text-base font-medium text-green-800">{audience}</span>
             </div>
             <div>
               <h3 className="type-h3 text-ink">{title}</h3>
-              <p className="mt-2 text-[15px] leading-6 text-ink-muted">{text}</p>
+              <p className="mt-3 text-[17px] leading-7 text-ink-muted">{text}</p>
             </div>
           </Card>
         ))}

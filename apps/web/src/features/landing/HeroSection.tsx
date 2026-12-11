@@ -56,31 +56,31 @@ export function HeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-green-950/60 to-transparent" />
       </div>
 
-      <div className="mx-auto w-full max-w-[1264px] px-4 pb-24 pt-[290px] sm:px-6 sm:pt-[340px] md:min-h-[600px] md:pb-36 md:pt-[calc(var(--header-height)+64px)] lg:min-h-[704px] lg:px-8 lg:pb-44 lg:pt-[calc(var(--header-height)+80px)]">
-        <div className="max-w-[44rem]">
-          <p className="inline-flex items-center rounded-full bg-green-500 px-4 py-1.5 font-heading text-sm font-semibold text-white shadow-[0_4px_14px_-4px] shadow-green-950/60">
+      <div className="w-full px-4 pb-28 pt-[320px] sm:px-6 sm:pt-[380px] md:min-h-[700px] md:pb-40 md:pt-[calc(var(--header-height)+80px)] lg:min-h-[800px] lg:px-8 lg:pb-52 lg:pt-[calc(var(--header-height)+100px)]">
+        <div className="max-w-[48rem] lg:max-w-[52rem]">
+          <p className="inline-flex items-center rounded-full bg-green-500 px-5 py-2 font-heading text-base font-semibold text-white shadow-[0_4px_14px_-4px] shadow-green-950/60">
             {HERO.eyebrow}
           </p>
           <h1
             id="hero-title"
-            className="mt-5 font-heading text-[2.125rem] font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-[2.75rem] md:max-w-[32rem] lg:max-w-none lg:text-[3.25rem] lg:leading-[1.1]"
+            className="mt-6 font-heading text-[2.75rem] font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-[3.25rem] md:max-w-[34rem] lg:max-w-none lg:text-[4rem] lg:leading-[1.1]"
           >
             <span className="lg:block">{HERO.titleLines[0]}</span> <span className="lg:block">{HERO.titleLines[1]}</span>
           </h1>
-          <p className="mt-5 max-w-[36rem] text-base leading-7 text-white/90 sm:text-lg md:max-w-[30rem] lg:max-w-[36rem]">
+          <p className="mt-6 max-w-[38rem] text-lg leading-8 text-white/90 sm:text-xl md:max-w-[32rem] lg:max-w-[38rem]">
             <span className="lg:block">{HERO.subtitleLines[0]}</span> <span className="lg:block">{HERO.subtitleLines[1]}</span>
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-6">
             <LandingCta
               intent="ship"
               variant="accent"
               size="lg"
-              trailingIcon={<ArrowRight className="size-5" strokeWidth={2} />}
-              className="w-full shadow-[0_8px_24px_-8px] shadow-lime-300/40 sm:w-auto sm:min-w-[13.5rem]"
+              trailingIcon={<ArrowRight className="size-6" strokeWidth={2} />}
+              className="w-full shadow-[0_8px_24px_-8px] shadow-lime-300/40 sm:w-auto sm:min-w-[14.5rem]"
             >
               Ship Goods
             </LandingCta>
-            <LandingCta intent="route" variant="ghost-dark" size="lg" className="w-full sm:w-auto sm:min-w-[13.5rem]">
+            <LandingCta intent="route" variant="ghost-dark" size="lg" className="w-full sm:w-auto sm:min-w-[14.5rem]">
               List a Route
             </LandingCta>
           </div>

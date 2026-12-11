@@ -33,9 +33,9 @@ const variantClasses: Record<ButtonVariant, string> = {
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 gap-1.5 px-3.5 text-sm pointer-coarse:min-h-11",
-  md: "h-11 gap-2 px-5 text-base",
-  lg: "h-13 gap-2 px-6 text-base",
+  sm: "h-10 gap-2 px-4 text-base pointer-coarse:min-h-12",
+  md: "h-12 gap-2 px-6 text-lg",
+  lg: "h-14 gap-2.5 px-7 text-lg",
 };
 
 /** Class builder so other elements (e.g. a <label> or <summary>) can look like a Button. */

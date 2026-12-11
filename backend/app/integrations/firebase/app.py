@@ -4,6 +4,9 @@
   ``FIREBASE_STORAGE_EMULATOR_HOST`` are exported to ``os.environ`` (the Google client libraries
   read them from there) and anonymous credentials are used.
 * Production / staging: Application Default Credentials (the Cloud Run service account).
+* When ``FIREBASE_SERVICE_ACCOUNT_ID`` is set for a real cloud project, the Admin SDK signs
+  custom tokens as that service account using the IAM Service Account Credentials API
+  (keyless signing -- no service account private key required).
 """
 
 from __future__ import annotations
@@ -63,16 +66,24 @@ def init_firebase(settings: Settings | None = None) -> firebase_admin.App:
             cred = credentials.Certificate(s.GOOGLE_APPLICATION_CREDENTIALS)
         else:
             cred = credentials.ApplicationDefault()
-        app = firebase_admin.initialize_app(
-            cred,
-            {"projectId": s.FIREBASE_PROJECT_ID, "storageBucket": s.FIREBASE_STORAGE_BUCKET},
-        )
+        init_options: dict[str, str] = {
+            "projectId": s.FIREBASE_PROJECT_ID,
+            "storageBucket": s.FIREBASE_STORAGE_BUCKET,
+        }
+        # Keyless signing: when an explicit signing service account is configured
+        # for a real cloud project (not emulators), the Admin SDK signs custom tokens
+        # as that service account via the IAM Service Account Credentials API.
+        # No private key file is required. Emulator mode is unchanged.
+        if not s.uses_emulators and s.FIREBASE_SERVICE_ACCOUNT_ID:
+            init_options["serviceAccountId"] = s.FIREBASE_SERVICE_ACCOUNT_ID
+        app = firebase_admin.initialize_app(cred, init_options)
         log.info(
             "firebase initialised",
             extra={
                 "fields": {
                     "project": s.FIREBASE_PROJECT_ID,
                     "emulators": s.uses_emulators,
+                    "serviceAccountId": s.FIREBASE_SERVICE_ACCOUNT_ID or "",
                 }
             },
         )

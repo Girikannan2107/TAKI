@@ -57,19 +57,19 @@ export function FormField({
 
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
-      <label htmlFor={htmlFor} className={cn("text-sm font-medium text-ink", hideLabel && "sr-only")}>
+      <label htmlFor={htmlFor} className={cn("text-base font-medium text-ink", hideLabel && "sr-only")}>
         {label}
-        {optionalLabel ? <span className="ml-1 text-caption font-medium text-ink-subtle">(optional)</span> : null}
+        {optionalLabel ? <span className="ml-1 text-base font-medium text-ink-subtle">(optional)</span> : null}
       </label>
       {control}
       {hint ? (
-        <p id={hintId} className="text-[13px] leading-5 text-ink-muted">
+        <p id={hintId} className="text-sm leading-6 text-ink-muted">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={errorId} role="alert" className="flex items-start gap-1.5 text-[13px] font-medium leading-5 text-error">
-          <CircleAlert aria-hidden="true" strokeWidth={2} className="mt-0.5 size-4 shrink-0" />
+        <p id={errorId} role="alert" className="flex items-start gap-2 text-sm font-medium leading-6 text-error">
+          <CircleAlert aria-hidden="true" strokeWidth={2} className="mt-0.5 size-5 shrink-0" />
           <span>{error}</span>
         </p>
       ) : null}

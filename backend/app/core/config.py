@@ -52,6 +52,11 @@ class Settings(BaseSettings):
     FIREBASE_AUTH_EMULATOR_HOST: str | None = None
     FIREBASE_STORAGE_EMULATOR_HOST: str | None = None
     GOOGLE_APPLICATION_CREDENTIALS: str | None = None
+    # Optional explicit signing service account for custom-token minting.
+    # When set for a real cloud project, Firebase Admin SDK signs ID tokens as this
+    # service account (keyless signing via IAM Service Account Credentials API).
+    # Leave unset to use the ADC identity directly (Cloud Run attached SA, or local user ADC).
+    FIREBASE_SERVICE_ACCOUNT_ID: str | None = None
 
     # HTTP
     APP_ORIGIN: str = "http://localhost:3000"

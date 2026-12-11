@@ -7,7 +7,7 @@ import { SectionHeading } from "./SectionHeading";
 export function AboutSection() {
   return (
     <section id="about" aria-labelledby="about-title" className="border-y border-border bg-surface">
-      <div className="mx-auto grid w-full max-w-[1264px] items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-28">
+      <div className="w-full grid items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8 lg:py-20">
         <div>
           <SectionHeading id="about-title" eyebrow="About TAKI" title="Goods ride along on routes already travelled">
             <p>
@@ -22,13 +22,13 @@ export function AboutSection() {
             </p>
           </SectionHeading>
 
-          <h3 className="mt-8 flex items-center gap-2 font-heading text-sm font-semibold text-ink">
-            <MapPin aria-hidden="true" strokeWidth={1.75} className="size-4 text-green-500" />
+          <h3 className="mt-10 flex items-center gap-3 font-heading text-base font-semibold text-ink">
+            <MapPin aria-hidden="true" strokeWidth={2} className="size-6 text-green-500" />
             Where we operate
           </h3>
-          <ul className="mt-3 flex flex-wrap gap-2">
+          <ul className="mt-4 flex flex-wrap gap-3">
             {SERVICE_STATES.map((state) => (
-              <li key={state} className="rounded-full border border-border bg-canvas px-3 py-1.5 text-sm text-ink-muted">
+              <li key={state} className="rounded-full border border-border bg-canvas px-4 py-2 text-base text-ink-muted">
                 {state}
               </li>
             ))}

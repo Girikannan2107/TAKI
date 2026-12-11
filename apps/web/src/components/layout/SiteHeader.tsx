@@ -27,15 +27,15 @@ export const defaultSiteLinks: NavLink[] = [
 export function SiteHeader({ links = defaultSiteLinks, tone = "overlay" }: SiteHeaderProps) {
   return (
     <SiteHeaderFrame tone={tone}>
-      <div className="mx-auto flex h-full w-full max-w-[1264px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <Logo variant="dark" size="md" priority />
+      <div className="flex h-full w-full items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+        <Logo variant="dark" size="lg" priority />
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-1 lg:gap-4">
+          <ul className="flex items-center gap-2 lg:gap-6">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="inline-flex h-11 items-center rounded-md px-3 font-heading text-[15px] font-semibold text-white/90 transition-colors hover:text-lime-300"
+                  className="inline-flex h-12 items-center rounded-md px-4 font-heading text-base font-semibold text-white/90 transition-colors hover:text-lime-300"
                 >
                   {l.label}
                 </Link>

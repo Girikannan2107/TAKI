@@ -1,23 +1,79 @@
 {
-  "version": 1,
   "skills": {
     "autoship": {
-      "source": "vercel-labs/autoship",
-      "sourceType": "github",
+      "computedHash": "ae8dac09b4def3a5f0e0c58ee9c3514d8dce253edd42a8a5357af5259d6417be",
       "skillPath": "skills/autoship/SKILL.md",
-      "computedHash": "bd9fb13befe6eba52a88235610a5c60da2744227d4c3ad78d6b36f9269ad5622"
+      "source": "vercel-labs/autoship",
+      "sourceType": "github"
+    },
+    "fastapi": {
+      "commit": "db70c3c1a3369c2a0ae26ceb92239abaf305e17b",
+      "computedHash": "a7c68e65e2161f28af30d9d4a2dfeae3792566e14771fd8ace538c13ec70fb56",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github"
+    },
+    "firebase-app-hosting-basics": {
+      "commit": "0127caacd0ccb64873d7fa3b7736cc1642036920",
+      "computedHash": "14053c07ac69e259b394ab69f5350e44e0e19f2a297b92f49fa28c8d017a6b38",
+      "skillPath": "skills/firebase-app-hosting-basics/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "firebase-auth-basics": {
+      "commit": "0127caacd0ccb64873d7fa3b7736cc1642036920",
+      "computedHash": "0ec2e13f1492b5552c5db962c67f1b0d9b2c8f1c424d71ffa726ee26c751b683",
+      "skillPath": "skills/firebase-auth-basics/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "firebase-basics": {
+      "commit": "0127caacd0ccb64873d7fa3b7736cc1642036920",
+      "computedHash": "07600b6684ce11f609ce62eb9fef9b2ef031fdeee991674569429cf6bae117f6",
+      "skillPath": "skills/firebase-basics/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "firebase-firestore": {
+      "commit": "0127caacd0ccb64873d7fa3b7736cc1642036920",
+      "computedHash": "930ab200c65154e594cd276aa6b76bc03b0d59473f9b2e96790fa8d1dedad998",
+      "skillPath": "skills/firebase-firestore/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "firebase-security-rules-auditor": {
+      "commit": "0127caacd0ccb64873d7fa3b7736cc1642036920",
+      "computedHash": "07b3a397775d2c2779b649d137d5a3c03373b141b4d2f3cbc9e4be75249915e1",
+      "skillPath": "skills/firebase-security-rules-auditor/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "firestore-rules-creation": {
+      "commit": "0127caacd0ccb64873d7fa3b7736cc1642036920",
+      "computedHash": "5b6d63d084b12516e84059620db56e1ccc0757c942e088927cc230fbe462d35c",
+      "skillPath": "skills/firestore-rules-creation/SKILL.md",
+      "source": "firebase/agent-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "sandbox": {
-      "source": "vercel/sandbox",
-      "sourceType": "github",
+      "computedHash": "2f93c9f356314b516e3a9bd50a23f309df31decab14b6bc3dc5e0f397733434b",
       "skillPath": "skills/sandbox/SKILL.md",
-      "computedHash": "f9be9ea9798936d0802650589b451dc46a36edf518b56ee982b4eaae269958bf"
+      "source": "vercel/sandbox",
+      "sourceType": "github"
     },
     "vercel-cli": {
-      "source": "vercel/vercel",
-      "sourceType": "github",
+      "computedHash": "2adc0fa8dffa6b9867e47923aaa892727d6e8f073c6a7f87aa2ae59089dc422d",
       "skillPath": "skills/vercel-cli/SKILL.md",
-      "computedHash": "98907b9fe260f3ac3fece81ec151e593953a3fb3752a466c42d6d1fce5966ec5"
+      "source": "vercel/vercel",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

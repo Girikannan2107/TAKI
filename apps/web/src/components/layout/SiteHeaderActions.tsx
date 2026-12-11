@@ -18,8 +18,8 @@ export function SiteHeaderActions({ links }: { links: NavLink[] }) {
       <ButtonLink
         href={cta.href}
         variant="outline"
-        size="md"
-        className="h-11 rounded-md border-transparent bg-white px-4 text-green-950 shadow-card hover:bg-canvas sm:min-w-[104px] sm:px-6"
+        size="lg"
+        className="h-13 rounded-md border-transparent bg-white px-7 text-green-950 shadow-card hover:bg-canvas sm:min-w-[120px] sm:px-8"
       >
         {cta.label}
       </ButtonLink>
